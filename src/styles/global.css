@@ -78,7 +78,7 @@ main {
 .hero {
   position: relative;
   /* Phone browsers hide the address bar as you scroll. 100dvh grows with that
-     bar and the cover photo zooms. 100svh is the height while the bar is
+     bar and the background video zooms. 100svh is the height while the bar is
      showing, and it does not change. The 100vh line is only for old browsers. */
   min-height: 100vh;
   min-height: 100svh;
@@ -90,18 +90,16 @@ main {
   background: var(--black);
 }
 
-.hero-plate,
-.hero-cutout {
+/* object-fit: cover fills the whole hero at any window shape and crops the
+   overflow, the way a background photo would. */
+.hero-video {
   position: absolute;
   inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 64% 56%;
-}
-
-.hero-plate {
-  z-index: 0;
+  pointer-events: none;
 }
 
 .hero-shade {
@@ -120,24 +118,17 @@ main {
   );
 }
 
-.hero-copy {
-  position: relative;
-  z-index: 1;
-}
-
-.hero-cutout {
-  z-index: 2;
-  pointer-events: none;
-}
-
 .hero h1 {
+  position: relative;
+  z-index: 2;
   margin: 0;
-  /* Heavy grotesque so the name still reads where the reeds cross the letters. */
   font-family: Inter, "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-weight: 800;
   font-size: clamp(4.2rem, 9vw, 8rem);
   line-height: 0.9;
   letter-spacing: -0.03em;
+  /* A soft shadow keeps the name readable over bright frames. */
+  text-shadow: 0 2px 24px rgba(8, 7, 6, 0.45);
 }
 
 .hero h1 span {
@@ -146,7 +137,7 @@ main {
 
 .hero-role {
   position: relative;
-  z-index: 3;
+  z-index: 2;
   margin: 1.2rem 0 0;
   color: var(--bone);
   font-size: 0.84rem;

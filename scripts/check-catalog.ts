@@ -565,15 +565,15 @@ test("album covers stay small enough to load quickly", () => {
   assert.deepEqual(problems, []);
 });
 
-test("the home still is a matched pair", () => {
-  const plate = fs.readFileSync("public/images/hero-plate.jpg");
-  const cutout = fs.readFileSync("public/images/hero-foreground.png");
-  const photo = jpegSize(plate);
-  const foreground = pngInfo(cutout);
-  assert.equal(foreground.alpha, true);
-  assert.equal(foreground.width, photo.width);
-  assert.equal(foreground.height, photo.height);
-  assert.ok(photo.width >= 1000);
+test("the home video and its poster load quickly", () => {
+  const video = fs.statSync("public/videos/home.mp4").size;
+  const poster = jpegSize(fs.readFileSync("public/images/home-poster.jpg"));
+  const mb = (video / 1024 / 1024).toFixed(1);
+  assert.ok(
+    video <= 12 * 1024 * 1024,
+    `public/videos/home.mp4 is ${mb}MB. Compress it (see README, Home video).`,
+  );
+  assert.ok(poster.width >= 1000);
 });
 
 // Public images must not carry a location, an email, or a content-credentials manifest.

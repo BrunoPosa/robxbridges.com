@@ -28,11 +28,18 @@ npm run build
 
 Two lines at the top of `src/styles/global.css` choose the fonts: `--font-display` for headings and `--font-ui` for everything else. Both are Outfit for now. The big name on the home page is Inter. To try another font, install it from Fontsource (for example `npm install @fontsource/manrope`), import its weights in `src/layouts/Base.astro`, and change those lines.
 
-## Home picture
+## Home video
 
-`public/images/hero-plate.jpg` and `public/images/hero-foreground.png` are a placeholder still, not a photograph of Rob. The home page draws the name between them, so the letters pass behind the foreground shape.
+The home background is `public/videos/home.mp4`, a silent loop that plays as soon as the page opens. `public/images/home-poster.jpg` is its first frame. It shows while the video loads, and instead of the video for visitors whose device asks for less motion.
 
-To use another picture, replace both files. Keep the same names and the same pixel size. The PNG is only the shape that should cover the name. The rest of that file is transparent.
+To use another video, keep the same file names. Shrink it first, because a large file makes the home page slow and `npm test` fails above 12MB. This command makes a 1280-wide, silent copy and its poster:
+
+```sh
+ffmpeg -i new.mp4 -an -vf scale=1280:-2 -c:v libx264 -preset slow -crf 31 -pix_fmt yuv420p -movflags +faststart public/videos/home.mp4
+ffmpeg -i public/videos/home.mp4 -frames:v 1 -q:v 4 public/images/home-poster.jpg
+```
+
+In HandBrake the same settings are: H.264, 1280 wide, Constant Quality 31, no audio track, "Web Optimized" on.
 
 ## Music
 
@@ -81,7 +88,7 @@ GitHub runs the checks. The live site changes only when they pass.
 
 A red check means a line in the catalog is incomplete, or the build failed. On your machine, run `npm test` and `npm run build`, fix the file, and push again.
 
-The contact form emails robbridgesmusic@gmail.com through Resend (resend.com), from `contact@robxbridges.com`. Hitting Reply answers the visitor. The address lives in `api/contact.ts` and must match the Site `Email` in `references/links.md` (a test checks). The form only sends on the live site, or locally with `vercel dev`; `npm run dev` shows "That did not send". See *Contact form email* below for the one-time setup.
+The contact form emails robbridgesmusic@gmail.com through Resend (resend.com), from `contact@robxbridges.com`. Hitting Reply answers the visitor. The address lives in `api/contact.ts` and must match the Site `Email` in `references/links.md` (a test checks). The form only sends on the live site, or locally with `vercel dev`; `npm run dev` shows "That did not send". See _Contact form email_ below for the one-time setup.
 
 ### When a release disappears from Bandcamp
 

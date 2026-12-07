@@ -1,8 +1,8 @@
 ---
-// The name sits between two pictures of the same frame.
-// public/images/hero-plate.jpg is the full still.
-// public/images/hero-foreground.png is only the shape that covers the letters.
-// Replace both files together, and keep them the same pixel size.
+// The home background is public/videos/home.mp4, a silent loop.
+// public/images/home-poster.jpg is its first frame. It shows while the video
+// loads, and instead of the video for visitors who turn off motion.
+// README, "Home video", explains how to swap both.
 import "@fontsource/inter/latin-800.css";
 import Base from "../layouts/Base.astro";
 import { loadCatalog } from "../data/catalog";
@@ -19,28 +19,22 @@ const roles = catalog.site.role
 
 <Base title={catalog.site.name} overlayNav>
   <section class="hero">
-    <img
-      class="hero-plate"
-      src="/images/hero-plate.jpg"
-      alt=""
-      width="1280"
-      height="720"
-      fetchpriority="high"
-    />
+    <!-- muted + playsinline are what let phones autoplay a video. -->
+    <video
+      class="hero-video"
+      src="/videos/home.mp4"
+      poster="/images/home-poster.jpg"
+      autoplay
+      muted
+      loop
+      playsinline
+      aria-hidden="true"
+    ></video>
     <div class="hero-shade" aria-hidden="true"></div>
-    <div class="hero-copy">
-      <h1>
-        <span>{first}</span>
-        {second && <span>{second}</span>}
-      </h1>
-    </div>
-    <img
-      class="hero-cutout"
-      src="/images/hero-foreground.png"
-      alt=""
-      width="1280"
-      height="720"
-    />
+    <h1>
+      <span>{first}</span>
+      {second && <span>{second}</span>}
+    </h1>
     <p class="hero-role">
       {roles.map((role, index) => (
         <>
@@ -56,3 +50,12 @@ const roles = catalog.site.role
     </p>
   </section>
 </Base>
+
+<script>
+  // Visitors who ask their device for less motion see the still poster.
+  const video = document.querySelector<HTMLVideoElement>(".hero-video");
+  if (video && matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    video.removeAttribute("autoplay");
+    video.pause();
+  }
+</script>
