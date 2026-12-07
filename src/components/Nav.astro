@@ -66,7 +66,9 @@ const links = [
     letter-spacing: 0.16em;
     text-transform: uppercase;
     text-decoration: none;
-    transition: color 0.25s ease, opacity 0.25s ease;
+    transition:
+      color 0.25s ease,
+      opacity 0.25s ease;
   }
 
   /* A thin line that draws in from the centre on hover. */
@@ -92,7 +94,7 @@ const links = [
     transform: scaleX(1);
   }
 
-  /* Home page: links sit on the photo, so start them bright with a soft
+  /* Home page: links sit on the video, so start them bright with a soft
      shadow for contrast, and dim the others slightly while one is hovered. */
   .site-header.overlay .wordmark,
   .site-header.overlay nav a {
@@ -123,7 +125,7 @@ const links = [
     z-index: 4;
   }
 
-  /* The sky in the home still is pale. This fade keeps the links readable. */
+  /* Bright video frames can wash out the links. This fade keeps them readable. */
   .site-header.overlay::before {
     content: "";
     position: absolute;

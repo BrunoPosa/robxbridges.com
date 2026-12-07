@@ -26,7 +26,7 @@ npm run build
 
 ## Fonts
 
-Two lines at the top of `src/styles/global.css` choose the fonts: `--font-display` for headings and `--font-ui` for everything else. Both are Outfit for now. The big name on the home page is Inter. To try another font, install it from Fontsource (for example `npm install @fontsource/manrope`), import its weights in `src/layouts/Base.astro`, and change those lines.
+Two lines at the top of `src/styles/global.css` choose the fonts: `--font-display` for headings and `--font-ui` for everything else. Both are Outfit for now, and the name on the home page uses `--font-display`. To try another font, install it from Fontsource (for example `npm install @fontsource/manrope`), import its weights in `src/layouts/Base.astro`, and change those lines.
 
 ## Home video
 

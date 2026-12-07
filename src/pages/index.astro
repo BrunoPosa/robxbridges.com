@@ -3,13 +3,10 @@
 // public/images/home-poster.jpg is its first frame. It shows while the video
 // loads, and instead of the video for visitors who turn off motion.
 // README, "Home video", explains how to swap both.
-import "@fontsource/inter/latin-800.css";
 import Base from "../layouts/Base.astro";
 import { loadCatalog } from "../data/catalog";
 
 const catalog = loadCatalog();
-const [first, ...rest] = catalog.site.name.split(" ");
-const second = rest.join(" ");
 // "Composer, Sound Designer, Producer, DJ" shows as separate titles.
 const roles = catalog.site.role
   .split(",")
@@ -31,31 +28,61 @@ const roles = catalog.site.role
       aria-hidden="true"
     ></video>
     <div class="hero-shade" aria-hidden="true"></div>
-    <h1>
-      <span>{first}</span>
-      {second && <span>{second}</span>}
-    </h1>
-    <p class="hero-role">
-      {roles.map((role, index) => (
-        <>
-          {index > 0 && (
-            <span class="hero-role-dot" aria-hidden="true">
-              {" "}
-              ·{" "}
-            </span>
-          )}
-          <span class="hero-role-title">{role}</span>
-        </>
-      ))}
-    </p>
+    <div class="hero-copy">
+      <h1>{catalog.site.name}</h1>
+      <p class="hero-role">
+        {roles.map((role, index) => (
+          <>
+            {index > 0 && (
+              <span class="hero-role-dot" aria-hidden="true">
+                {" "}
+                ·{" "}
+              </span>
+            )}
+            <span class="hero-role-title">{role}</span>
+          </>
+        ))}
+      </p>
+    </div>
+    <button class="hero-pause" type="button" aria-label="Pause background video">
+      <svg class="hero-pause-icon" viewBox="0 0 16 16" aria-hidden="true">
+        <rect x="4" y="3" width="2.5" height="10"></rect>
+        <rect x="9.5" y="3" width="2.5" height="10"></rect>
+      </svg>
+      <svg class="hero-play-icon" viewBox="0 0 16 16" aria-hidden="true">
+        <path d="M5 3 L13 8 L5 13 Z"></path>
+      </svg>
+    </button>
   </section>
 </Base>
 
 <script>
-  // Visitors who ask their device for less motion see the still poster.
+  const hero = document.querySelector<HTMLElement>(".hero");
   const video = document.querySelector<HTMLVideoElement>(".hero-video");
-  if (video && matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    video.removeAttribute("autoplay");
-    video.pause();
+  const button = document.querySelector<HTMLButtonElement>(".hero-pause");
+
+  if (hero && video && button) {
+    // Visitors who ask their device for less motion see the still poster.
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.removeAttribute("autoplay");
+      video.pause();
+    }
+
+    // Keep the button's icon and label in step with the video.
+    const showState = () => {
+      hero.classList.toggle("is-paused", video.paused);
+      button.setAttribute(
+        "aria-label",
+        video.paused ? "Play background video" : "Pause background video",
+      );
+    };
+    video.addEventListener("play", showState);
+    video.addEventListener("pause", showState);
+    showState();
+
+    button.addEventListener("click", () => {
+      if (video.paused) video.play();
+      else video.pause();
+    });
   }
 </script>
